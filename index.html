@@ -7,6 +7,60 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BedRock Language: Documentation</title>
+<meta name="robots" content="noindex, nofollow">
+<!-- Arrivals go to the new site. ?old=1 opens this page itself, and only until
+     the shutdown instant: after 1 January 2027, 12:00 Cairo, the escape stops
+     working and everything lands on the new site. ?now=<ISO> pins the clock so
+     both states can be checked without waiting. -->
+<script>
+(function () {
+  var TARGET = Date.parse('2027-01-01T12:00:00+02:00');
+  var NEW = 'https://bedrock.site.je/?from=abrdns';
+  var params = new URLSearchParams(location.search);
+  var offset = 0;
+  var pin = params.get('now');
+  if (pin) { var p = Date.parse(pin); if (!isNaN(p)) offset = p - Date.now(); }
+  if (params.get('old') !== '1' || Date.now() + offset >= TARGET) {
+    location.replace(NEW);
+    return;
+  }
+  function build() {
+    var style = document.createElement('style');
+    style.appendChild(document.createTextNode(
+      'body{padding-bottom:58px !important}' +
+      '#archive-strip{position:fixed;left:0;right:0;bottom:0;z-index:2147483647;' +
+      'background:#080808;color:#f4f4f1;padding:11px 16px;display:flex;gap:6px 16px;' +
+      'align-items:center;justify-content:center;flex-wrap:wrap;text-align:center;' +
+      "font:11px/1.45 'DM Mono',ui-monospace,monospace;letter-spacing:.06em}" +
+      '#archive-strip b{font-weight:500;color:#fff}' +
+      '#archive-strip a{color:#fff;text-decoration:underline;text-underline-offset:3px}' +
+      '@media(max-width:560px){#archive-strip{font-size:10px;padding:9px 12px}}'
+    ));
+    document.head.appendChild(style);
+
+    var bar = document.createElement('div');
+    bar.id = 'archive-strip';
+    var text = document.createElement('span');
+    text.appendChild(document.createTextNode('This is the old site. It closes on '));
+    var when = document.createElement('b');
+    when.appendChild(document.createTextNode('1 January 2027, 12:00 Cairo'));
+    text.appendChild(when);
+    text.appendChild(document.createTextNode('.'));
+    bar.appendChild(text);
+    var link = document.createElement('a');
+    link.href = NEW;
+    link.appendChild(document.createTextNode('Go to the new site \u2197'));
+    bar.appendChild(link);
+    document.body.appendChild(bar);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', build);
+  } else {
+    build();
+  }
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://bedrock.site.je/?from=abrdns"></noscript>
 <link rel="preconnect" href="https://fonts.googleapis.com/">
 <link href="./BedRock Language  Documentation_files/css2" rel="stylesheet">
 <style>
@@ -3228,3 +3282,4 @@ document.querySelectorAll('a[href="#"]').forEach(a => a.addEventListener('click'
 
 
 </div></body></html>
+
